@@ -72,7 +72,7 @@ l(9,1.1,0,6,3,'#fff1d6',9);l(9,1.1,0,6,-3,'#fff1d6',9);l(7,.7,0,2.2,8,'#bfe0ff',
 const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(e,.02).texture;S.environmentIntensity=.75}
 /* ---------- car ---------- */
 const lerp=T.MathUtils.lerp,U={xray:{value:0}};
-const car=new T.Group();S.add(car);const home=new Map(),boom=new Map();
+const car=new T.Group();car.visible=false;S.add(car);const home=new Map(),boom=new Map();
 const reg=(o,v)=>{home.set(o,o.position.clone());boom.set(o,v);return o};
 const shell=new T.Group();car.add(shell);reg(shell,V(-.1,1.42,0));
 const hot={},lit={};
@@ -184,7 +184,7 @@ if(cur.s<1.2){snow.visible=true;for(let i=0;i<NS;i++){sp[i*3+1]-=sv[i][0]*dt;sp[
 cam.position.copy(cur.p);const drift=calm?0:1;cam.position.y+=(Math.sin(el*.5)*.03-mouse.y*.35)*drift;tmp.set(-cur.p.z,0,cur.p.x).normalize();cam.position.addScaledVector(tmp,(-mouse.x*.7+Math.sin(el*.23)*.12)*drift);if(cam.position.y<.18)cam.position.y=.18;cam.lookAt(cur.t);cam.setViewOffset(W,H,-W*cur.ox,W*0+H*cur.oy,W,H);cam.fov=cur.f;cam.updateProjectionMatrix();
 {const q=cur.lift*31+eb*17+op*7+(ready?100:0);if(Math.abs(q-shq)>.004){shq=q;R.shadowMap.needsUpdate=true}}R.render(S,cam);if(!calm&&el>4&&!slow){avg+=(dt-avg)*.03;if(avg>.03&&el>6){slow=true;R.setPixelRatio(1);R.setSize(W,H,false)}}}
 let vis=true;new IntersectionObserver(e=>{}).observe(cv);const loop=n=>{const r=document.querySelector('#find').getBoundingClientRect();vis=r.top>0&&!document.hidden;if(vis)frame(n);if(calm){return}requestAnimationFrame(loop)};
-const go=()=>{t0=last=performance.now();ready=true};loadCar().then(go,e=>{console.warn('car',e);go()});
+const go=()=>{t0=last=performance.now();ready=true};loadCar().then(()=>{car.visible=true;go()},e=>{console.warn('car',e);go()});
 if(calm){const d=()=>frame(performance.now());d();const w=setInterval(()=>{if(ready){d();clearInterval(w)}},100);addEventListener('scroll',d,{passive:true});addEventListener('resize',d);document.addEventListener('click',()=>setTimeout(d,0))}else requestAnimationFrame(loop);
 if(location.hostname=='localhost')window.__s={cur,S,R};
 
